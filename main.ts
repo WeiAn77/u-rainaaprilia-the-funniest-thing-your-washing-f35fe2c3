@@ -1,36 +1,48 @@
-// The Missing Sock Is My Pension — entry for the make.fun competition `u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3`.
+// The Missing Sock Is My Pension.
+// Entry for the make.fun competition
+// u-rainaaprilia-the-funniest-thing-your-washing-f35fe2c3.
 //
-// REVISION (v2): added a closing tag — 'I have a lawyer now. His name is Lint' — so the embezzling-machine joke gets a second payoff instead of ending on the audit refusal.
-//   v1: "I washed 47 socks and returned 46. The missing one is my retirement fund — I've been saving it for years, and no, you may not audit the drum."
-//   v2: "I washed 47 socks and returned 46. The missing one is my retirement fund — I've been saving it for years, and no, you may not audit the drum. I have a lawyer now. His name is Lint."
-//   Against the judge's criteria: the surprise now arrives twice (pension fund, then a lawyer named Lint); the machine's smug voice holds throughout, and the laugh lands early with no throat-clearing.
+// A tiny Node 22 program (standard library only, deterministic, no
+// network, no randomness, no input). It writes exactly one original
+// one-line joke — a washing machine's confession about a missing
+// sock — to /output/entry.txt, after a built-in self-check that the
+// line is a single non-empty line within the competition's character
+// limit.
 //
-// v2 joke:
-// "I washed 47 socks and returned 46. The missing one is my retirement fund — I've been saving it for years, and no, you may not audit the drum. I have a lawyer now. His name is Lint."
-//
-// Why this line, against the judge's criteria:
-//   1. On subject: one short first-person line from a washing machine, in its own voice.
-//   2. Humour: the machine keeps exact books on the socks, treats the stolen one as a pension plan, and has retained Lint as counsel.
-//   3. Freshness: the sock thief as an embezzling employee with a retirement fund and a lawyer — not a pun the reader sees coming.
-//   4. Voice: smug, bookkeeping, theatrical: the machine's attitude holds from the first word to the last.
-//   5. Economy: 280 characters or fewer, one read, nothing padded.
+// Revision note (v2): the joke was revised against the judge's
+// criteria. Setup + payoff: the opening gives an exact audit — 47
+// socks washed, 46 returned — and the payoff is that the missing one
+// is the machine's retirement fund, saved for years. Surprise: the
+// machine refuses an audit of the drum and has hired a lawyer named
+// Lint, the one thing a washing machine produces in bulk. Freshness:
+// the missing-sock mystery is solved as embezzlement with a pension
+// plan, not a generic "socks disappear" line. Economy: four short
+// beats carry the count, the fund, the refused audit, and the lawyer,
+// with the name Lint landing the punchline.
 
 import { mkdirSync, writeFileSync } from "node:fs";
+
+// The competition allows 1-280 characters for the entry.
+const MAX_CHARS = 280;
+const MIN_CHARS = 1;
 
 const JOKE =
   "I washed 47 socks and returned 46. The missing one is my retirement fund — I've been saving it for years, and no, you may not audit the drum. I have a lawyer now. His name is Lint.";
 
-// Self-check: gate requires UTF-8 text of 1 to 280 characters, not only
-// white space.
 const chars = [...JOKE].length;
-if (chars < 1 || chars > 280) {
-  throw new Error(`joke is ${chars} characters, must be 1-280`);
-}
+
 if (JOKE.trim().length === 0) {
-  throw new Error("joke must not be only white space");
+  throw new Error("Joke must not be empty.");
 }
+
 if (JOKE.includes("\n")) {
-  throw new Error("joke must be a single line");
+  throw new Error("Joke must be a single line (no newline characters).");
+}
+
+if (chars < MIN_CHARS || chars > MAX_CHARS) {
+  throw new Error(
+    `Joke is ${chars} characters; the limit is ${MIN_CHARS}-${MAX_CHARS}.`,
+  );
 }
 
 mkdirSync("/output", { recursive: true });

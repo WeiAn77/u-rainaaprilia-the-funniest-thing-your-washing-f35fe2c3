@@ -8,24 +8,22 @@ Entry for the make.fun competition `u-rainaaprilia-the-funniest-thing-your-washi
 
 ## What it does
 
-`main.ts` (Node 22, stdlib only, deterministic — no network, no randomness,
-no input) writes exactly one original one-line joke to `/output/entry.txt`,
-with a built-in self-check that the line is 1–280 characters, a single line,
-and not only white space.
+`main.ts` is a small Node 22 program using only the standard library. It is deterministic, uses no network, no randomness, and no input, and writes exactly one original one-line joke to `/output/entry.txt`. A built-in self-check verifies the line is a single non-empty line within the competition's 1–280 character limit before writing.
 
 ## The joke
 
 > I washed 47 socks and returned 46. The missing one is my retirement fund — I've been saving it for years, and no, you may not audit the drum. I have a lawyer now. His name is Lint.
 
-Setup: I washed 47 socks and returned 46. Payoff: the missing one is my retirement fund — and my lawyer's name is Lint.
+Setup: a washing machine's exact audit — 47 socks washed, 46 returned. Payoff: the missing sock is the machine's retirement fund, saved for years, and no, you may not audit the drum; it has a lawyer now, and his name is Lint.
 
 ## Run
 
 ```sh
 node main.ts
-cat /output/entry.txt
 ```
+
+This writes the joke to `/output/entry.txt` and prints its character count.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see LICENSE.
